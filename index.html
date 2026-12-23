@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>Batch Time Controller</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Batch Time Controller home">
+        <span class="brand-mark" aria-hidden="true">◷</span>
+        <span>Batch Time Controller</span>
+      </a>
+      <div class="live-clock-wrap">
+        <span class="clock-dot" aria-hidden="true"></span>
+        <time id="live-clock">--:--:--</time>
+        <span class="local-label">LOCAL TIME</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">Live session</div>
+        <h1>Your batch, right now.</h1>
+        <p>One active batch at a time. The countdown updates automatically.</p>
+      </section>
+
+      <section class="controller-card" id="controller-card" aria-live="polite">
+        <div class="card-top">
+          <div class="session-state"><span class="state-dot"></span><span id="state-label">Checking schedule</span></div>
+          <span class="state-pill" id="state-pill">LIVE</span>
+        </div>
+
+        <div class="batch-summary">
+          <div class="batch-overline" id="batch-overline">CURRENT BATCH</div>
+          <h2 id="batch-name">Batch A</h2>
+          <div class="time-range">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="batch-range">09:00 — 12:00</span>
+          </div>
+        </div>
+
+        <div class="countdown-panel">
+          <div class="countdown-label" id="countdown-label">TIME REMAINING</div>
+          <div class="countdown" id="countdown">03:00:00</div>
+          <div class="units"><span>Hours</span><span>Minutes</span><span>Seconds</span></div>
+        </div>
+
+        <div class="progress-area">
+          <div class="progress-copy"><span>Batch progress</span><strong id="progress-text">0%</strong></div>
+          <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+        </div>
+      </section>
+      <p class="footnote" id="footnote">Schedule uses your device’s local time.</p>
+    </main>
+  </div>
+</body>
+</html>
