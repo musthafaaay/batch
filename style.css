@@ -64,6 +64,10 @@ h1 { margin: 0; font-size: clamp(28px, 4vw, 37px); line-height: 1.15; letter-spa
 .countdown-label { color: #8792a5; font-size: 10px; font-weight: 750; letter-spacing: 1.1px; }
 .countdown { margin-top: 8px; color: #1b2941; font-size: clamp(46px, 10vw, 67px); line-height: 1.1; font-weight: 760; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
 .units { display: flex; justify-content: center; gap: 29px; margin-top: 5px; color: #a0a9b8; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.warning-banner { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 11px 13px; border: 1px solid #f0d79d; border-radius: 10px; background: #fff8e9; color: #795719; font-size: 11px; }
+.warning-banner[hidden] { display: none; }
+.warning-icon { width: 19px; height: 19px; flex: 0 0 19px; display: grid; place-items: center; border-radius: 50%; background: #e8aa42; color: #fff; font-size: 13px; font-weight: 800; }
+.warning-message strong { font-weight: 800; }
 .progress-area { margin-top: 23px; }
 .progress-copy { display: flex; justify-content: space-between; margin-bottom: 9px; color: #8a95a7; font-size: 10px; }
 .progress-copy strong { color: #67758b; }

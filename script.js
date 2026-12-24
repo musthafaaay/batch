@@ -5,6 +5,8 @@ const batches = [
   { name: "Batch C", startHour: 15, endHour: 18 },
 ];
 
+let warningNotifiedFor = null;
+
 const $ = (id) => document.getElementById(id);
 const pad = (number) => String(number).padStart(2, "0");
 const formatTime = (hour) => `${pad(hour)}:00`;
@@ -45,6 +47,20 @@ function updateController() {
 
     const endSeconds = activeBatch.endHour * 3600;
     const secondsLeft = Math.max(0, endSeconds - secondsNow);
+    const warningBanner = $("warning-banner");
+    const warningKey = `${now.toDateString()}-${activeBatch.name}`;
+    if (secondsLeft <= 120 && secondsLeft > 0) {
+      warningBanner.hidden = false;
+      warningBanner.querySelector(".warning-message").textContent = `2-minute warning · ${activeBatch.name} ends in ${formatCountdown(secondsLeft)}.`;
+      if (warningNotifiedFor !== warningKey) {
+        warningNotifiedFor = warningKey;
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("2-minute warning", { body: `${activeBatch.name} ends in 2 minutes.` });
+        }
+      }
+    } else {
+      warningBanner.hidden = true;
+    }
     const length = (activeBatch.endHour - activeBatch.startHour) * 3600;
     const elapsed = secondsNow - activeBatch.startHour * 3600;
     const percent = Math.floor((elapsed / length) * 100);
