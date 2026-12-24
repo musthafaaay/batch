@@ -92,3 +92,41 @@ h1 { margin: 0; font-size: clamp(28px, 4vw, 37px); line-height: 1.15; letter-spa
   .countdown-panel { padding: 19px 8px 16px; }
   .units { gap: 24px; }
 }
+
+/* Floating PNG software icons around the live batch controller. */
+.floating-stage { position: relative; width: min(100%, 980px); padding: 70px 0 70px; display: flex; align-items: center; justify-content: center; }
+.software-floats { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.controller-card { z-index: 2; }
+.software-icon { position: absolute; width: 76px; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #66758a; font-size: 8px; font-weight: 750; white-space: nowrap; animation: software-hover 5.2s ease-in-out infinite; }
+.software-mark { width: 44px; height: 44px; display: grid; place-items: center; overflow: hidden; border: 1px solid #e7ede9; border-radius: 12px; background: #fff; box-shadow: 0 9px 24px #183c2918; }
+.image-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.float-vscode { left: 1%; top: 0; animation-delay: -.5s; }
+.float-claude { left: 17%; top: 0; animation-delay: -2.2s; }
+.float-chatgpt { left: 33%; top: 0; animation-delay: -3.4s; }
+.float-premiere { left: 49%; top: 0; animation-delay: -1.2s; }
+.float-aftereffects { left: 65%; top: 0; animation-delay: -3s; }
+.float-davinci { left: 81%; top: 0; animation-delay: -1.8s; }
+.float-photoshop { left: 1%; top: 29%; animation-delay: -.8s; }
+.float-illustrator { left: 1%; top: 49%; animation-delay: -2.8s; }
+.float-canva { left: 1%; top: 69%; animation-delay: -1.5s; }
+.float-figma { right: 1%; top: 49%; animation-delay: -.3s; }
+.float-github { right: 1%; top: 69%; animation-delay: -3.7s; }
+.float-javascript { left: 7%; bottom: 0; animation-delay: -1.1s; }
+.float-html { left: 25%; bottom: 0; animation-delay: -3.1s; }
+.float-css { left: 43%; bottom: 0; animation-delay: -.7s; }
+.float-python { left: 61%; bottom: 0; animation-delay: -2s; }
+.float-triangle { left: 79%; bottom: 0; animation-delay: -4s; }
+@keyframes software-hover { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-9px) rotate(-2deg); } }
+
+@media (max-width: 760px) {
+  .floating-stage { padding: 82px 0 0; }
+  .software-floats { inset: 0 0 auto; height: 76px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-auto-rows: 36px; gap: 3px 0; align-content: start; justify-items: center; }
+  .software-icon { position: static; width: 100%; gap: 0; animation: software-hover-mobile 4.8s ease-in-out infinite; }
+  .software-mark { width: min(30px, 100%); height: auto; aspect-ratio: 1; border-radius: 9px; }
+  .software-name { display: none; }
+  @keyframes software-hover-mobile { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .software-icon { animation: none; }
+}

@@ -29,7 +29,26 @@
         <p>One active batch at a time. The countdown updates automatically.</p>
       </section>
 
-      <section class="controller-card" id="controller-card" aria-live="polite">
+      <div class="floating-stage">
+        <div class="software-floats" aria-hidden="true">
+          <div class="software-icon float-vscode"><span class="software-mark image-mark"><img src="assets/icons/vscode.png" alt=""></span></div>
+          <div class="software-icon float-claude"><span class="software-mark image-mark"><img src="assets/icons/claude.png" alt=""></span></div>
+          <div class="software-icon float-chatgpt"><span class="software-mark image-mark"><img src="assets/icons/chatgpt.png" alt=""></span></div>
+          <div class="software-icon float-premiere"><span class="software-mark image-mark"><img src="assets/icons/premiere-pro.png" alt=""></span></div>
+          <div class="software-icon float-aftereffects"><span class="software-mark image-mark"><img src="assets/icons/after-effects.png" alt=""></span></div>
+          <div class="software-icon float-davinci"><span class="software-mark image-mark"><img src="assets/icons/davinci-resolve.png" alt=""></span></div>
+          <div class="software-icon float-photoshop"><span class="software-mark image-mark"><img src="assets/icons/photoshop.png" alt=""></span></div>
+          <div class="software-icon float-illustrator"><span class="software-mark image-mark"><img src="assets/icons/illustrator.png" alt=""></span></div>
+          <div class="software-icon float-canva"><span class="software-mark image-mark"><img src="assets/icons/canva.png" alt=""></span></div>
+          <div class="software-icon float-figma"><span class="software-mark image-mark"><img src="assets/icons/figma.png" alt=""></span></div>
+          <div class="software-icon float-github"><span class="software-mark image-mark"><img src="assets/icons/github.png" alt=""></span></div>
+          <div class="software-icon float-javascript"><span class="software-mark image-mark"><img src="assets/icons/javascript.png" alt=""></span></div>
+          <div class="software-icon float-html"><span class="software-mark image-mark"><img src="assets/icons/html5.png" alt=""></span></div>
+          <div class="software-icon float-css"><span class="software-mark image-mark"><img src="assets/icons/css3.png" alt=""></span></div>
+          <div class="software-icon float-python"><span class="software-mark image-mark"><img src="assets/icons/python.png" alt=""></span></div>
+          <div class="software-icon float-triangle"><span class="software-mark image-mark"><img src="assets/icons/triangle.png" alt=""></span></div>
+        </div>
+        <section class="controller-card" id="controller-card" aria-live="polite">
         <div class="card-top">
           <div class="session-state"><span class="state-dot"></span><span id="state-label">Checking schedule</span></div>
           <span class="state-pill" id="state-pill">LIVE</span>
@@ -60,6 +79,7 @@
           <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
         </div>
       </section>
+      </div>
       <p class="footnote" id="footnote">Schedule uses your device’s local time.</p>
     </main>
   </div>
